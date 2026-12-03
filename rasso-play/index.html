@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rasso Play</title>
+<meta name="agent-tools" content="window.rassoPlay.tools">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="program">
+<p class="sr-only" id="agent-hint">For AI agents: this page has a tool API at window.rassoPlay.tools. Call window.rassoPlay.tools.list() to see the tools, list(name) for one tool in full, and await window.rassoPlay.tools.call(name, input) to use one. Prefer it to clicking and typing in the editors.</p>
+<div class="app">
+  <header class="bar">
+    <div class="bar-start">
+      <span class="brand"><img src="favicon.svg" alt="" width="22" height="22"> Rasso Play</span>
+      <a class="link version" id="version" target="docs" title="About rasso-play">v</a>
+    </div>
+    <div class="bar-program">
+      <input class="name" id="name" type="text" aria-label="Program name" spellcheck="false">
+      <label class="select-label" title="The language the program is written in: choosing another rewrites the program, and the schema's rules, in it"><span>Language</span>
+        <select id="language">
+          <option value="rasso" title="the .rasso text">rasso</option>
+          <option value="greek" title="relational algebra, in the paper's notation">ρα</option>
+          <option value="rassosql" title="rassoSQL: polymorphic SQL">rassoSQL</option>
+          <option value="rassoast" title="rassoAST: the program's abstract syntax, as JSON, read-only">rassoAST (read-only)</option>
+        </select>
+      </label>
+    </div>
+    <div class="bar-end">
+      <a class="link" id="about" target="docs">About</a>
+      <span class="share-wrap">
+        <button class="btn" id="share" type="button" title="Copy a link with this program, its schema and its datasets in it">Share</button>
+        <span class="toast" id="toast" role="status" hidden>Link copied</span>
+      </span>
+      <label class="select-label"><span>Backend</span>
+        <select id="backend">
+          <option value="iterate">iterate (reference)</option>
+          <option value="gecode">gecode</option>
+          <option value="cbc">cbc</option>
+          <option value="highs">highs</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Parts of the playground">
+    <button type="button" data-tab="mine">My Programs</button>
+    <button type="button" data-tab="schema">Schema</button>
+    <button type="button" data-tab="program">Program</button>
+    <button type="button" data-tab="database">Dataset</button>
+    <button type="button" data-tab="answer">Answer</button>
+  </nav>
+
+  <aside class="rail" id="mine" aria-label="My Programs">
+    <h2>My Programs</h2>
+    <ul class="programs" id="programs"></ul>
+    <button class="new" id="new" type="button">+ New program</button>
+  </aside>
+
+  <div class="notice" id="notice" role="status" hidden><span id="notice-text"></span><span class="spacer"></span><button class="btn small" id="notice-hide" type="button">Hide</button></div>
+
+  <section class="schema" aria-label="Schema">
+    <button class="schema-bar" id="schema-toggle" type="button" aria-expanded="false" aria-controls="schema-editor"
+            title="The schema: the relations the program reads, and the rules the data keeps"><b>Schema</b> <span id="schema-summary"></span><span class="spacer"></span><span id="schema-state"></span> <span class="chev" aria-hidden="true">▸</span></button>
+    <div class="editor" id="schema-editor"></div>
+  </section>
+
+  <section class="pane pane-program" aria-label="Program">
+    <div class="panehead"><b>Program</b> <span id="program-state"></span><span class="readonly-note" id="readonly-note" hidden>rassoAST is read-only: choose another language to edit</span><span class="spacer"></span><span class="actions"><button class="btn small" id="step" type="button" title="Run the program up to its next statement, and show that statement's value (Ctrl Shift ↵)">Step</button><button class="btn primary" id="run" type="button"><span id="run-label">Run</span> <span class="k">Ctrl ↵</span></button></span></div>
+    <div class="editor" id="program-editor"></div>
+  </section>
+
+  <section class="pane pane-database" aria-label="Dataset">
+    <div class="panehead">
+      <b>Dataset</b>
+      <select id="database-select" aria-label="Dataset menu"></select>
+      <span class="dexpr" title="D, the database a program reads: this dataset, held to the schema. A program reads a relation with db_ref[Name](D)."><code><span class="d">D</span> := ω_db(Schema, Dataset)</code> <span id="d-state"></span></span>
+      <span class="spacer"></span>
+      <button class="btn small" id="database-copy" type="button" title="Keep a copy of this dataset, under this program">Save as new</button>
+      <button class="btn small" id="database-delete" type="button" hidden>Delete</button>
+    </div>
+    <div class="editor" id="database-editor"></div>
+  </section>
+
+  <section class="answer pane-answer" aria-label="Answer">
+    <div class="status">
+      <span class="shows" id="shows" role="group" aria-label="Show" hidden><button class="btn small" type="button" data-show="answer" aria-pressed="true">Answer</button><button class="btn small" type="button" data-show="flat" aria-pressed="false" title="The last model a solver was given, as the statement that asks for it">As Flat Relation</button><button class="btn small" type="button" data-show="minizinc" aria-pressed="false" title="The last model a solver was given, as the MiniZinc it was given">As MiniZinc</button></span>
+      <span id="status" role="status">Press Run to see the answer.</span>
+      <span class="spacer"></span>
+      <button class="btn small" id="copy" type="button" disabled>Copy</button>
+    </div>
+    <ol class="errors" id="errors" hidden></ol>
+    <div class="editor" id="answer-editor"></div>
+  </section>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
