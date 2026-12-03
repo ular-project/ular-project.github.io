@@ -1,0 +1,31 @@
+{
+  "commit": "48003a6f243730e9d944257738e1f001b1f13852",
+  "clean": true,
+  "versions": {
+    "ocaml": "5.4.0",
+    "js_of_ocaml": "6.5.0",
+    "zarith": "1.14",
+    "zarith_stubs_js": "v0.17.0",
+    "yojson": "3.0.0"
+  },
+  "minizinc_js": {
+    "version": "4.4.3",
+    "npm": "minizinc@4.4.3",
+    "files": [
+      "dist/minizinc-worker.js", "dist/minizinc.wasm", "dist/minizinc.data"
+    ],
+    "minizinc": "2.9.3",
+    "solvers": {
+      "gecode": "6.3.0",
+      "coin-bc": "2.10.12/1.17.10",
+      "highs": "1.9.0",
+      "chuffed": "0.13.2"
+    }
+  },
+  "archive": null,
+  "sizes": {
+    "rasso.js": 478350,
+    "rasso-worker.js": 8554,
+    "README.md": 15425
+  }
+}

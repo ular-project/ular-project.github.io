@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0",
+  "commit": "3fe508e8121ff25c44ea68dffb71b94a50567221",
+  "clean": true,
+  "antlr": "9831dcb98c051332f388f3fbbbb3060f96784b8e",
+  "ocaml": "48003a6f243730e9d944257738e1f001b1f13852",
+  "minizinc_js": "4.4.3",
+  "node": "v22.23.5"
+}
