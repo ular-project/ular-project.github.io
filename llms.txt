@@ -1,0 +1,13 @@
+# Ular Project
+
+> A collection of repositories for validating and communicating the results of David Pratten's research. This site holds rasso, a relational algebra for subset selection and optimisation, with Rasso Play, a playground for it that runs entirely in the browser, and its documentation.
+
+## rasso
+
+- [The rasso skill](https://ular-project.github.io/docs/skills/rasso/SKILL.md): how to write rasso programs, as one plain markdown file. Read it before writing rasso.
+- [A tour of rasso](https://ular-project.github.io/docs/tour/): the language as rassoSQL, each example one click from the playground.
+- [Rasso Play](https://ular-project.github.io/rasso-play/): the playground. An AI agent in the page has a tool API at `window.rassoPlay.tools`: `list()` to see the tools, `await call(name, input)` to use one.
+
+## Optional
+
+- [About](https://ular-project.github.io/docs/about/): the playground, its version, the paper behind it, and acknowledgements.
