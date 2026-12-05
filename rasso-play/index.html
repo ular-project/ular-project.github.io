@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rasso Play</title>
 <meta name="agent-tools" content="window.rassoPlay.tools">
+<link rel="help" type="text/markdown" title="The rasso skill: how to write rasso programs" href="../docs/skills/rasso/SKILL.md">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-tab="program">
-<p class="sr-only" id="agent-hint">For AI agents: this page has a tool API at window.rassoPlay.tools. Call window.rassoPlay.tools.list() to see the tools, list(name) for one tool in full, and await window.rassoPlay.tools.call(name, input) to use one. Prefer it to clicking and typing in the editors.</p>
+<p class="sr-only" id="agent-hint">For AI agents: this page has a tool API at window.rassoPlay.tools. Call window.rassoPlay.tools.list() to see the tools, list(name) for one tool in full, and await window.rassoPlay.tools.call(name, input) to use one. Prefer it to clicking and typing in the editors. Before writing rasso, read the rasso skill, plain markdown at <span id="agent-skill">../docs/skills/rasso/SKILL.md</span>: it reads best opened as a page, for example in a new tab kept for reference. Programs are saved as they change, so leaving this page and coming back loses nothing.</p>
 <div class="app">
   <header class="bar">
     <div class="bar-start">
@@ -30,7 +31,11 @@
     <div class="bar-end">
       <a class="link" id="about" target="docs">About</a>
       <span class="share-wrap">
-        <button class="btn" id="share" type="button" title="Copy a link with this program, its schema and its datasets in it">Share</button>
+        <button class="btn" id="share" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="share-menu" title="Copy a link to this program, or the program as a markdown document">Share</button>
+        <div class="menu" id="share-menu" role="menu" aria-label="Share" hidden>
+          <button class="menu-item" id="share-link" type="button" role="menuitem" tabindex="-1" title="A link with this program, its schema and its datasets in it">Copy link</button>
+          <button class="menu-item" id="share-markdown" type="button" role="menuitem" tabindex="-1" title="This program as a markdown document in the docs' page format, with the dataset showing, and the link at its foot">Copy as markdown</button>
+        </div>
         <span class="toast" id="toast" role="status" hidden>Link copied</span>
       </span>
       <label class="select-label"><span>Backend</span>
